@@ -38,6 +38,19 @@ const markets = ["Tampa, FL", "Orlando, FL", "Austin, TX"];
           <noscript>Showing refinance intent. Enable JavaScript to change the audience.</noscript>
         </div>
       </section>
+      <section class="walkthrough" id="demo" aria-labelledby="demo-title">
+        <div>
+          <p class="desk-kicker">Software demo</p>
+          <h2 id="demo-title">See Real Estate Intent in action.</h2>
+          <p>Follow the original product walkthrough to see how to build an audience list, enrich contacts, and use the tracking pixel.</p>
+        </div>
+        <div class="tour-frame">
+          <a id="demo-play" href="https://www.youtube.com/watch?v=-5qI2KBPnwg" aria-label="Play the Real Estate Intent software walkthrough">
+            <img src="https://i.ytimg.com/vi/-5qI2KBPnwg/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360" />
+            <span>Play walkthrough</span>
+          </a>
+        </div>
+      </section>
       <section class="desk-plans" id="plans" aria-labelledby="plans-title"><p class="desk-kicker">Monthly plans</p><h2 id="plans-title">How far do you <em>work?</em></h2>
         <p class="desk-intro" id="pricing">{sharedCityPolicy}</p>
         <div class="desk-plan-list" id="plan-comparison">{plans.map(p=><article data-plan={p.id}><h3>{p.name}</h3><div><strong>{p.scope}</strong><p>{p.use}</p><p data-offer-note></p></div><div class="desk-price"><span data-price>${p.price}</span><small data-period>/month · regular</small></div></article>)}</div>
@@ -51,6 +64,20 @@ const markets = ["Tampa, FL", "Orlando, FL", "Austin, TX"];
   <style>#signup-link[hidden]{display:none} [data-offer-note]:empty{display:none}</style>
   <script>
     import "../scripts/plan-prices";
+    const demoPlay = document.querySelector<HTMLAnchorElement>('#demo-play');
+    demoPlay?.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const player = document.createElement('iframe');
+      player.title = 'Real Estate Intent software walkthrough';
+      player.src = 'https://www.youtube-nocookie.com/embed/-5qI2KBPnwg?autoplay=1&playsinline=1';
+      player.allow = 'autoplay; encrypted-media; picture-in-picture';
+      player.allowFullscreen = true;
+      player.referrerPolicy = 'strict-origin-when-cross-origin';
+      demoPlay.replaceWith(player);
+      player.focus();
+    });
+
     const signal = document.querySelector<HTMLSelectElement>('#signal');
     const samples = JSON.parse(document.querySelector('#market-signals')!.textContent!) as {date:string;totals:number[]}[];
     signal?.addEventListener('change', () => {
