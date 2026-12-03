@@ -4,5 +4,5 @@ export const plans = [
   { id: "nationwide", name: "Nationwide", price: 47, scope: "Across the U.S.", use: "List building and CSV exports nationwide, plus email enrichment and Watchlist." },
 ] as const;
 
-export const sharedPlanBenefits = "All plans include unlimited contacts and CSV exports within your coverage. No free trial. Website visitor tracking (Pixel) is not included.";
+export const sharedPlanBenefits = "All plans include unlimited contacts and CSV exports within your coverage. No free trial. Website visitor tracking (Pixel) is not included. Payments are processed by Goolsby Ventures LLC through Stripe.";
 export const sharedCityPolicy = "Your selected cities apply across all your lists. Fill unused slots anytime. A replacement takes effect at your next paid renewal. Nationwide does not require city selection.";

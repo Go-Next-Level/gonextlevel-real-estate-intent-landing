@@ -819,7 +819,7 @@ const trustPages: SeoPage[] = [
     slug: 'about', kind: 'trust', parentLabel: 'Home', parentHref: '/', eyebrow: 'Company',
     title: 'Built around the moment before the lead.', shortTitle: 'About Real Estate Intent',
     description: 'Learn why Real Estate Intent focuses on fresh behavioral evidence for real estate and mortgage audience activation.',
-    tldr: 'Real Estate Intent is a behavioral audience intelligence product from Next Level Web Design LLC. It helps real estate and mortgage teams turn recent online research patterns into filterable, contactable campaign audiences.',
+    tldr: 'Real Estate Intent is a behavioral audience intelligence product owned and operated by Goolsby Ventures LLC. It helps real estate and mortgage teams turn recent online research patterns into filterable, contactable campaign audiences.',
     audience: 'Customers, partners, analysts, and prospective team members', updated,
     sections: [
       { heading: 'The timing problem', paragraphs: ['Real estate and mortgage teams have no shortage of records. The problem is deciding which market and audience deserves attention now. Static files describe fit; predictive models estimate propensity; behavioral evidence adds a more immediate research context.'] },
@@ -827,7 +827,8 @@ const trustPages: SeoPage[] = [
       { heading: 'Trust is part of the product', paragraphs: ['Intent data is easy to overstate. The company’s public methodology separates research from consent, eligibility, legal status, and guaranteed readiness. The long-term standard is dated claims, visible limitations, responsible activation, and measurable customer outcomes.'] },
     ],
     faqs: [
-      { question: 'Who operates Real Estate Intent?', answer: 'Real Estate Intent is a service of Next Level Web Design LLC.' },
+      { question: 'Who operates Real Estate Intent?', answer: 'Real Estate Intent is owned and operated by Goolsby Ventures LLC.' },
+      { question: 'Who processes Real Estate Intent payments?', answer: 'Payments are processed by Goolsby Ventures LLC through Stripe. Checkout pages, receipts, invoices, or card statements may display Goolsby Ventures LLC, Real Estate Intent, or both.' },
       { question: 'Is Real Estate Intent affiliated with Real Intent or RealtyIntent?', answer: 'No affiliation is stated. Real Estate Intent is the behavioral audience intelligence product at realestateintent.com.' },
       { question: 'How can I contact the company?', answer: 'General questions can be sent to hello@realestateintent.com. Legal and compliance questions can be sent to legal@realestateintent.com.' },
     ],
@@ -847,6 +848,7 @@ const trustPages: SeoPage[] = [
     ],
     faqs: [
       { question: 'Is there a free trial?', answer: 'No. New city-based plans are monthly paid subscriptions.' },
+      { question: 'Who processes payments?', answer: 'Payments are processed by Goolsby Ventures LLC through Stripe. Checkout pages, receipts, invoices, or card statements may display Goolsby Ventures LLC, Real Estate Intent, or both.' },
       { question: 'Can I choose five different cities for every list?', answer: 'No. All lists in your Local or Multi-market workspace use the same licensed cities.' },
       { question: 'Are contacts or CSV exports capped?', answer: 'No monthly contact or CSV export cap applies to any of the three plans. Local and Multi-market are limited to the cities in your subscription; Nationwide covers the U.S.' },
     ],

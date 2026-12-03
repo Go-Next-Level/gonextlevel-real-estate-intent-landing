@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { footerNavigation } from '../data/site';
+import { footerNavigation, SITE } from '../data/site';
 ---
 
 <footer class="site-footer">
@@ -18,7 +18,7 @@ import { footerNavigation } from '../data/site';
       ))}
     </div>
     <div class="site-footer-bottom">
-      <span>© 2026 Real Estate Intent · a service of Next Level Web Design LLC</span>
+      <span>© 2026 {SITE.owner} · {SITE.ownershipDisclosure} {SITE.paymentDisclosure}</span>
       <span><a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a> · <a href="/acceptable-use/">Acceptable use</a> · <a href="/compliance/">Compliance</a></span>
     </div>
   </div>

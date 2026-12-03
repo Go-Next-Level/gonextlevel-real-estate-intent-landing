@@ -3,7 +3,9 @@ export const SITE = {
   url: 'https://realestateintent.com',
   appUrl: 'https://app.realestateintent.com',
   description: 'Person-level behavioral intent data and audience activation for real estate and mortgage teams.',
-  parent: 'Next Level Web Design LLC',
+  owner: 'Goolsby Ventures LLC',
+  ownershipDisclosure: 'Real Estate Intent is owned and operated by Goolsby Ventures LLC.',
+  paymentDisclosure: 'Payments are processed by Goolsby Ventures LLC through Stripe.',
   email: 'hello@realestateintent.com',
   legalEmail: 'legal@realestateintent.com',
   optOutEmail: 'optout@realestateintent.com',
@@ -64,8 +66,7 @@ export const organizationSchema = {
   foundingDate: SITE.founded,
   parentOrganization: {
     '@type': 'Organization',
-    name: SITE.parent,
-    url: 'https://gonextlevel.ai',
+    name: SITE.owner,
   },
   contactPoint: {
     '@type': 'ContactPoint',
