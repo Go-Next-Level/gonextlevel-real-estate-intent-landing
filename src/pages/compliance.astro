@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Topbar from '../components/Topbar.astro';
-import Logo from '../components/Logo.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 const title = "Data Compliance & Legitimacy — Real Estate Intent";
 const description = "Where Real Estate Intent's behavioral signals come from, how they're verified, and how the data stays compliant with US privacy law.";
@@ -14,13 +14,13 @@ const lastUpdated = "December 3, 2026";
   <main id="main-content">
     <section class="legal-page">
       <div class="container">
-        <div class="legal-head">
+        <header class="legal-head">
           <span class="legal-eyebrow">Compliance &amp; legitimacy</span>
           <h1 class="legal-title">Where the data comes from. How it stays compliant.</h1>
           <span class="legal-meta">Last updated · {lastUpdated}</span>
-        </div>
+        </header>
 
-        <div class="legal-toc" aria-label="Table of contents">
+        <nav class="legal-toc" aria-label="Table of contents">
           <div class="legal-toc-label">In this document</div>
           <ol>
             <li><a href="#what">What kind of data this is</a></li>
@@ -35,9 +35,9 @@ const lastUpdated = "December 3, 2026";
             <li><a href="#security">Security &amp; storage</a></li>
             <li><a href="#contact">Contact</a></li>
           </ol>
-        </div>
+        </nav>
 
-        <div class="legal-prose">
+        <article class="legal-prose">
           <p>
             Real Estate Intent is owned and operated by <strong>Goolsby Ventures LLC</strong>. This document explains, in plain terms, how Real Estate Intent sources, processes, and maintains the behavioral data we provide — and where each side of the relationship (us and you, the customer) is responsible for compliance.
           </p>
@@ -159,31 +159,10 @@ const lastUpdated = "December 3, 2026";
             <strong>Opt-out requests:</strong> <a href="mailto:optout@realestateintent.com">optout@realestateintent.com</a><br />
             <strong>Abuse reports:</strong> <a href="mailto:abuse@realestateintent.com">abuse@realestateintent.com</a>
           </p>
-        </div>
+        </article>
       </div>
     </section>
 
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-row">
-          <Logo />
-          <nav class="footer-nav" aria-label="Footer">
-            <a href="/pricing/">pricing</a>
-            <a href="https://app.realestateintent.com/login">sign in</a>
-            <a href="/#plans">compare plans</a>
-          </nav>
-          <div class="caption">owned and operated by Goolsby Ventures LLC · payments processed through Stripe</div>
-        </div>
-        <div class="footer-legal">
-          <span>© 2026 Goolsby Ventures LLC · Real Estate Intent</span>
-          <span>
-            <a href="/privacy">Privacy</a> ·
-            <a href="/terms">Terms</a> ·
-            <a href="/acceptable-use">Acceptable use</a> ·
-            <a href="/compliance">Compliance</a>
-          </span>
-        </div>
-      </div>
-    </footer>
   </main>
+  <SiteFooter />
 </BaseLayout>

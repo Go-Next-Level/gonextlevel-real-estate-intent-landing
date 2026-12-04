@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Topbar from '../components/Topbar.astro';
-import Logo from '../components/Logo.astro';
+import SiteFooter from '../components/SiteFooter.astro';
 
 const title = "Privacy Policy — Real Estate Intent";
 const description = "How Real Estate Intent collects, processes, and protects information related to our service and our customers.";
@@ -14,13 +14,13 @@ const lastUpdated = "December 3, 2026";
   <main id="main-content">
     <section class="legal-page">
       <div class="container">
-        <div class="legal-head">
+        <header class="legal-head">
           <span class="legal-eyebrow">Legal</span>
           <h1 class="legal-title">Privacy Policy</h1>
           <span class="legal-meta">Last updated · {lastUpdated}</span>
-        </div>
+        </header>
 
-        <div class="legal-toc" aria-label="Table of contents">
+        <nav class="legal-toc" aria-label="Table of contents">
           <div class="legal-toc-label">In this policy</div>
           <ol>
             <li><a href="#scope">Scope of this policy</a></li>
@@ -36,9 +36,9 @@ const lastUpdated = "December 3, 2026";
             <li><a href="#changes">Changes to this policy</a></li>
             <li><a href="#contact">Contact</a></li>
           </ol>
-        </div>
+        </nav>
 
-        <div class="legal-prose">
+        <article class="legal-prose">
           <p>
             This Privacy Policy describes how <strong>Goolsby Ventures LLC</strong>, the owner and operator of <strong>Real Estate Intent</strong> ("Company," "we," "us," or "our"), collects, processes, and protects information in connection with the services we provide (the "Service").
           </p>
@@ -185,31 +185,10 @@ const lastUpdated = "December 3, 2026";
             Payments processed by Goolsby Ventures LLC through Stripe<br />
             <strong>Email:</strong> <a href="mailto:legal@realestateintent.com">legal@realestateintent.com</a>
           </p>
-        </div>
+        </article>
       </div>
     </section>
 
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-row">
-          <Logo />
-          <nav class="footer-nav" aria-label="Footer">
-            <a href="/pricing/">pricing</a>
-            <a href="https://app.realestateintent.com/login">sign in</a>
-            <a href="/#plans">compare plans</a>
-          </nav>
-          <div class="caption">owned and operated by Goolsby Ventures LLC · payments processed through Stripe</div>
-        </div>
-        <div class="footer-legal">
-          <span>© 2026 Goolsby Ventures LLC · Real Estate Intent</span>
-          <span>
-            <a href="/privacy">Privacy</a> ·
-            <a href="/terms">Terms</a> ·
-            <a href="/acceptable-use">Acceptable use</a> ·
-            <a href="/compliance">Compliance</a>
-          </span>
-        </div>
-      </div>
-    </footer>
   </main>
+  <SiteFooter />
 </BaseLayout>

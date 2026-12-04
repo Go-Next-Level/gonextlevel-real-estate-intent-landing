@@ -1,24 +1,12 @@
 .signal-home {
   --signal-ice: #d8eaff;
-  --signal-blue: #67a9ff;
-  --signal-green: #9cffbf;
-  --signal-line: #24384c;
-  --serif-font: Georgia, "Times New Roman", serif;
-  --bg: #060b12;
-  --brand: var(--signal-blue);
-  --brand-2: var(--signal-green);
-  --text: #f6f8fb;
-  --text-2: #adbed0;
-  --border: var(--signal-line);
-  --border-strong: #38526a;
-  --page-max: 1384px;
-  background: var(--bg);
+  --signal-blue: var(--brand);
+  --signal-green: var(--brand-2);
+  --signal-line: var(--border);
+  --serif-font: var(--display);
 }
 
 .signal-home [hidden] { display: none !important; }
-.signal-home .topbar { border-bottom-color: var(--signal-line); }
-.signal-home .topbar.is-scrolled { background: rgb(6 11 18 / 90%); }
-.signal-home .site-footer { background: #09131d; }
 
 .signal-wrap {
   width: min(1320px, calc(100% - 48px));
@@ -27,7 +15,7 @@
 
 .signal-promo {
   color: var(--signal-ice);
-  font: 650 12px/1.35 "Segoe UI", var(--font);
+  font: 650 12px/1.35 var(--label);
   letter-spacing: .08em;
   text-transform: uppercase;
   border-bottom: 1px solid;
@@ -45,7 +33,7 @@
   align-items: center;
   gap: 10px;
   color: var(--signal-green);
-  font: 650 11px/1.4 "Segoe UI", var(--font);
+  font: 650 11px/1.4 var(--label);
   letter-spacing: .1em;
   text-transform: uppercase;
 }
@@ -67,8 +55,6 @@
   text-align: center;
 }
 
-.signal-home .btn-primary { background: var(--signal-blue); color: #06111d; }
-.signal-home .btn-primary:hover { background: #a3ccff; }
 .signal-home .btn-secondary { color: white; border-color: #3d556d; }
 
 .signal-video-card {
