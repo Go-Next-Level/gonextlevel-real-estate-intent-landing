@@ -1,90 +1,194 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import { SITE, organizationSchema, softwareSchema } from "../data/site";
 import Topbar from "../components/Topbar.astro";
+import { SITE, organizationSchema, softwareSchema } from "../data/site";
 import { plans, sharedCityPolicy, sharedPlanBenefits } from "../data/plan-offer";
-import "../styles/market-desk.css";
-import "../styles/market-funnel.css";
+import "../styles/signal-home.css";
 
-// Frozen, anonymous examples from the published city rollups; never query visitors' markets here.
-const signals = [
-  { label: "Refinance intent", date: "Nov 22, 2026", iso: "2026-11-22", totals: [942, 1082, 838] },
-  { label: "First-time home buyers", date: "Oct 23, 2026", iso: "2026-10-23", totals: [936, 1092, 957] },
-  { label: "General home sellers", date: "Oct 28, 2026", iso: "2026-10-28", totals: [689, 830, 865] },
-];
-const markets = ["Tampa, FL", "Orlando, FL", "Austin, TX"];
+const description = "Build real estate and mortgage audiences from behavioral intent data refreshed daily. Explore buyer, seller, distress, and lending intent, watch the demo, and compare monthly plans.";
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    organizationSchema,
+    softwareSchema,
+    { "@type": "WebSite", "@id": SITE.url + "/#website", name: SITE.name, url: SITE.url, publisher: { "@id": SITE.url + "/#organization" } },
+  ],
+};
 ---
-<BaseLayout title="Real Estate Intent | Find your market" description="Explore buyer, seller and mortgage intent by city. Preview property counts and compare monthly audience-data plans for real estate and mortgage professionals." canonicalUrl="https://realestateintent.com/" structuredData={{"@context":"https://schema.org","@graph":[organizationSchema,softwareSchema,{"@type":"WebSite","@id":SITE.url+"/#website",name:SITE.name,url:SITE.url,publisher:{"@id":SITE.url+"/#organization"}}]}}>
-  <div class="market-desk">
-    <Topbar />
-    <main id="main-content">
-      <section class="desk-hero" aria-labelledby="hero-title">
-        <div class="desk-pitch">
-          <p class="desk-kicker">Real Estate Intent</p><h1 id="hero-title">What's moving<br/>in <em>your market?</em></h1>
-          <p class="desk-lead">See where people are researching a home purchase, a sale or a refinance. Build a list for the cities you actually serve.</p>
-          <a class="btn btn-primary" href="#sample">Explore a market sample ↓</a>
-        </div>
-        <img class="neighborhood" src="/art/district.svg" fetchpriority="high" width="920" height="555" alt="" />
-      </section>
-      <section class="example-section" id="sample" aria-labelledby="sample-title">
-        <div><p class="desk-kicker">Inside the product</p><h2 id="sample-title">See how many properties match.</h2><p>Choose an audience to compare three example cities. Each count is a distinct property, not a guaranteed customer.</p></div>
-        <div class="sample-result">
-          <label for="signal">Audience</label><select id="signal">{signals.map((s,i)=><option value={i}>{s.label}</option>)}</select>
-          <table aria-label="Example matching properties by city"><thead><tr><th scope="col">City</th><th scope="col">Matching properties</th></tr></thead><tbody>
-            {markets.map((city,i)=><tr><th scope="row">{city}</th><td data-total>{signals[0].totals[i].toLocaleString("en-US")}</td></tr>)}
-          </tbody></table>
-          <p id="sample-status" aria-live="polite">30-day snapshot ending {signals[0].date}.</p>
-          <noscript>Showing refinance intent. Enable JavaScript to change the audience.</noscript>
-        </div>
-      </section>
-      <section class="walkthrough" id="demo" aria-labelledby="demo-title">
-        <div>
-          <p class="desk-kicker">Software demo</p>
-          <h2 id="demo-title">See Real Estate Intent in action.</h2>
-          <p>Follow the original product walkthrough to see how to build an audience list, enrich contacts, and use the tracking pixel.</p>
-        </div>
-        <div class="tour-frame">
-          <a id="demo-play" href="https://www.youtube.com/watch?v=-5qI2KBPnwg" aria-label="Play the Real Estate Intent software walkthrough">
-            <img src="https://i.ytimg.com/vi/-5qI2KBPnwg/hqdefault.jpg" alt="" loading="lazy" decoding="async" width="480" height="360" />
-            <span>Play walkthrough</span>
-          </a>
-        </div>
-      </section>
-      <section class="desk-plans" id="plans" aria-labelledby="plans-title"><p class="desk-kicker">Monthly plans</p><h2 id="plans-title">How far do you <em>work?</em></h2>
-        <p class="desk-intro" id="pricing">{sharedCityPolicy}</p>
-        <div class="desk-plan-list" id="plan-comparison">{plans.map(p=><article data-plan={p.id}><h3>{p.name}</h3><div><strong>{p.scope}</strong><p>{p.use}</p><p data-offer-note></p></div><div class="desk-price"><span data-price>${p.price}</span><small data-period>/month · regular</small></div></article>)}</div>
-        <div class="desk-launch"><strong id="signup-status" role="status">Showing regular monthly prices.</strong><a id="signup-link" class="btn btn-primary" href="https://app.realestateintent.com/paid-signup" hidden>Choose a plan</a><span>{sharedPlanBenefits}</span></div>
-      </section>
-      <section class="desk-notes"><h2>Before you <em>reach out.</em></h2><div><p>An intent signal is a starting point for research. It isn’t proof of ownership, loan eligibility, consent to contact, or a guarantee someone will transact.</p><p>Already a member? <a href="https://app.realestateintent.com/login">Sign in or reset your password</a>. For account help, <a href="mailto:support@realestateintent.com">contact support</a>.</p></div></section>
-    </main>
-    <SiteFooter />
+
+<BaseLayout title="Real Estate Intent | Find buyers, sellers, and borrowers already researching" description={description} canonicalUrl={SITE.url + "/"} structuredData={structuredData}>
+  <div class="signal-home">
+  <div class="signal-promo">
+    <div class="signal-wrap">
+      <a href="#plans" data-year-end hidden>
+        <b>Year-end price lock</b>
+        <span>Up to 15 cities for <strong>$7/mo</strong></span>
+        <span class="signal-promo-deadline">Ends Dec 31 at midnight ET</span>
+      </a>
+      <a href="#plans" data-regular>Compare monthly audience plans</a>
+    </div>
   </div>
-  <script id="market-signals" type="application/json" set:html={JSON.stringify(signals)} />
-  <style>#signup-link[hidden]{display:none} [data-offer-note]:empty{display:none}</style>
+  <Topbar />
+  <main id="main-content">
+    <section class="signal-hero" aria-labelledby="hero-title">
+      <div class="signal-wrap signal-hero-grid">
+        <div class="signal-pitch">
+          <p class="signal-kicker">For real estate and lending professionals</p>
+          <h1 id="hero-title">Find buyers, sellers, and borrowers <em>already researching.</em></h1>
+          <p class="signal-lead"><strong>Real behavioral data. Refreshed every 24 hours.</strong> Build an audience around the markets you serve and the intent that fits your offer. Use it across the campaigns you already run.</p>
+          <div class="signal-btns">
+            <a class="btn btn-primary" href="#plans"><span data-year-end hidden>See year-end pricing</span><span data-regular>Compare plans</span><span aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="#demo-play">Watch the product demo</a>
+          </div>
+        </div>
+
+        <figure class="signal-video-card" id="demo">
+          <div class="signal-chrome"><span>Inside Real Estate Intent</span><span class="signal-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+          <a id="demo-play" class="signal-video" href="https://www.youtube.com/watch?v=-5qI2KBPnwg" aria-label="See how to build and export an audience. Play the walkthrough.">
+            <img src="https://i.ytimg.com/vi/-5qI2KBPnwg/maxresdefault.jpg" alt="" width="1280" height="720" fetchpriority="high">
+            <span class="signal-play" aria-hidden="true"></span>
+            <span class="signal-video-copy"><b>See how to build and export an audience</b></span>
+          </a>
+          <figcaption>The walkthrough also shows website visitor tracking, a separate feature outside these plans.</figcaption>
+        </figure>
+
+        <div class="signal-board" id="signals" aria-labelledby="signals-title">
+          <h2 id="signals-title">See what prospects are researching</h2>
+          <div class="signal-groups">
+            <div>
+              <h3>Home transactions</h3>
+              <ul><li>Buying a home</li><li>Selling a home</li></ul>
+            </div>
+            <div>
+              <h3>Distressed property</h3>
+              <ul><li>Foreclosure options</li><li>Short sales</li></ul>
+            </div>
+            <div>
+              <h3>Mortgage and home equity</h3>
+              <ul><li>Conventional loans</li><li>Non-QM loans</li><li>HELOCs</li><li>Refinancing</li></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="signal-workflow signal-wrap" id="workflow" aria-labelledby="workflow-title">
+      <div class="signal-workflow-intro">
+        <h2 id="workflow-title">Build the audience once. Use it across your campaigns.</h2>
+        <p>Start with a clear audience for your offer. Focus on the markets you serve and the type of intent that matters to your campaign. Then export the audience for outreach, advertising, or your CRM.</p>
+      </div>
+
+      <figure class="signal-activation">
+        <figcaption>Example workflow for a home equity campaign</figcaption>
+        <ol class="signal-activation-flow">
+          <li class="signal-flow-stage">
+            <h3>Choose an intent category</h3>
+            <p>Select HELOC intent for a campaign about home equity.</p>
+          </li>
+          <li class="signal-flow-stage">
+            <h3>Build your audience</h3>
+            <p>Choose the markets you serve, review your audience, and export it as a CSV.</p>
+          </li>
+          <li class="signal-flow-stage signal-flow-channels">
+            <h3>Put it to work</h3>
+            <ul class="signal-channel-list">
+              <li><strong>Calls &amp; texts</strong><span>Cold calls and cold texts where permitted.</span></li>
+              <li><strong>Email &amp; direct mail</strong><span>Build email lists and plan physical mail campaigns.</span></li>
+              <li><strong>Paid ads</strong><span>Use audiences for eligible campaigns on Meta, Google, YouTube, TikTok, LinkedIn, and Pinterest.</span></li>
+              <li><strong>CRM &amp; automation</strong><span>Import into your CRM or ask about a separate webhook integration.</span></li>
+            </ul>
+          </li>
+        </ol>
+      </figure>
+      <div class="signal-campaign-example">
+        <h3>Same process, different campaign</h3>
+        <p>For your next listing campaign, choose home-selling intent instead of HELOC research. Focus on the cities where you take listings and use the audience across your approved channels.</p>
+      </div>
+      <p class="signal-source-note">Use each channel in line with your outreach permissions and platform rules. <a href="/acceptable-use/#permitted">Permitted use</a> · <a href="/platform/exports-and-webhooks/">Exports and integration options</a></p>
+    </section>
+
+    <section class="signal-pricing" id="plans" aria-labelledby="offer-title">
+      <div class="signal-wrap">
+        <div class="signal-offer-intro" id="pricing">
+          <p class="signal-kicker"><span data-year-end hidden>December 2026 price lock</span><span data-regular>Monthly audience plans</span></p>
+          <h2 id="offer-title"><span data-year-end hidden>Up to 15 cities for $7/month. Nationwide for $27/month.</span><span data-regular>Choose how far you want to reach.</span></h2>
+          <div class="signal-offer-copy">
+            <p data-year-end hidden>Sign up by midnight ET at the end of December 31 and <strong>keep your year-end rate while subscribed.</strong> Both offers include email enrichment and unlimited contacts and CSV exports within your coverage.</p>
+            <p data-regular>Choose your coverage, build audiences, and export the contacts for your campaigns.</p>
+          </div>
+        </div>
+        <div class="signal-plans" id="plan-comparison">
+          {plans.map((plan) => (
+            <article class:list={['signal-plan', { 'signal-plan-featured': plan.id === 'nationwide' }]} data-plan={plan.id}>
+              <h3>{plan.name}</h3>
+              <p><strong>{plan.scope}</strong></p>
+              <p>{plan.use}</p>
+              <p class="signal-plan-price"><strong data-price>${plan.price}</strong> <span data-period>/month</span></p>
+              <p class="signal-plan-saving" data-offer-note></p>
+              {plan.id === 'local10' && <p class="signal-plan-highlight" data-year-end hidden>Get up to 15 cities for the regular price of 5.</p>}
+            </article>
+          ))}
+        </div>
+        <div class="signal-plan-signup">
+          <a class="btn btn-primary" id="signup-link" href="https://app.realestateintent.com/paid-signup" hidden>Choose a plan <span aria-hidden="true">→</span></a>
+          <p id="signup-status" role="status">Showing regular monthly prices.</p>
+        </div>
+        <p class="signal-billing-note">{sharedPlanBenefits}</p>
+        <p class="signal-billing-note">{sharedCityPolicy}</p>
+      </div>
+    </section>
+
+    <section class="signal-faq signal-wrap" aria-labelledby="faq-title">
+      <h2 id="faq-title">Before you choose a plan</h2>
+      <div>
+        <details>
+          <summary>What does the 24-hour refresh mean?</summary>
+          <p>Real Estate Intent refreshes signals in the platform daily. The underlying research can come from a broader lookback window. <a href="/compliance/#refresh">Read the freshness details</a>.</p>
+        </details>
+        <details>
+          <summary>What can I do with the data?</summary>
+          <p>Build and export audiences for outreach, ad campaigns, CRM imports, or other permitted workflows. CSV export is included. Speak with support about webhook delivery or other integration needs. Follow channel permissions and verify foreclosure status or loan eligibility separately.</p>
+        </details>
+        <details>
+          <summary>Where can I see current prices?</summary>
+          <p>The <a href="#plans">plan comparison</a> shows current rates, renewal terms, and any active offers when pricing is available.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="signal-close signal-wrap" aria-labelledby="close-title">
+      <div>
+        <h2 id="close-title">Build your next list around real intent.</h2>
+        <p>Pick your market and start your next campaign with people already researching what you offer.</p>
+      </div>
+      <a class="btn btn-primary" href="#plans"><span data-year-end hidden>See year-end pricing</span><span data-regular>Compare plans</span><span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+  <SiteFooter />
+  </div>
   <script>
     import "../scripts/plan-prices";
-    const demoPlay = document.querySelector<HTMLAnchorElement>('#demo-play');
-    demoPlay?.addEventListener('click', (event) => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      const player = document.createElement('iframe');
-      player.title = 'Real Estate Intent software walkthrough';
-      player.src = 'https://www.youtube-nocookie.com/embed/-5qI2KBPnwg?autoplay=1&playsinline=1';
-      player.allow = 'autoplay; encrypted-media; picture-in-picture';
-      player.allowFullscreen = true;
-      player.referrerPolicy = 'strict-origin-when-cross-origin';
-      demoPlay.replaceWith(player);
-      player.focus();
-    });
 
-    const signal = document.querySelector<HTMLSelectElement>('#signal');
-    const samples = JSON.parse(document.querySelector('#market-signals')!.textContent!) as {date:string;totals:number[]}[];
-    signal?.addEventListener('change', () => {
-      const sample = samples[Number(signal.value)];
-      if (!sample) return;
-      document.querySelectorAll('[data-total]').forEach((cell,i) => {cell.textContent=sample.totals[i].toLocaleString('en-US')});
-      document.querySelector('#sample-status')!.textContent='30-day snapshot ending '+sample.date+'.';
-    });
+    const poster = document.querySelector<HTMLAnchorElement>("#demo-play");
+    const demoButton = document.querySelector<HTMLAnchorElement>('a[href="#demo-play"]');
+
+    function playDemo(event: MouseEvent) {
+      if (!poster?.isConnected || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const player = document.createElement("iframe");
+      player.className = "signal-player";
+      player.id = "demo-play";
+      player.title = "Real Estate Intent software walkthrough";
+      player.src = "https://www.youtube-nocookie.com/embed/-5qI2KBPnwg?autoplay=1&playsinline=1";
+      player.allow = "autoplay; encrypted-media; picture-in-picture";
+      player.allowFullscreen = true;
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      poster.replaceWith(player);
+      player.focus();
+    }
+
+    poster?.addEventListener("click", playDemo);
+    demoButton?.addEventListener("click", playDemo);
   </script>
 </BaseLayout>
