@@ -87,12 +87,12 @@ const isActive = (href: string) => currentPath === href || (href !== '/' && curr
     .mobile-nav { display: block; }
   }
   @media (max-width: 620px) {
-    .topbar-logo :global(.wordmark-2) { display: none; }
+    .topbar-logo :global(.wordmark-2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .hide-tablet { display: none; }
     .topbar-actions > .btn-primary { padding: 11px 13px; font-size: 12px; }
   }
   @media (max-width: 420px) {
-    .topbar-logo :global(.wordmark-1) { display: none; }
+    .topbar-logo :global(.wordmark-1) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   }
 </style>
 

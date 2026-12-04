@@ -5,14 +5,14 @@ interface Props {
 }
 const { href = "/", showWordmark = true } = Astro.props;
 ---
-<a href={href} aria-label="RealEstateIntent Audience intelligence home" style="display:inline-flex; align-items:center; gap:10px;">
+<a href={href} aria-label={showWordmark ? undefined : "Real Estate Intent home"} style="display:inline-flex; align-items:center; gap:10px;">
   <span class="logo-mark" aria-hidden="true">
     <img src="/logo-mark-v2.webp" alt="" width="36" height="36" loading="eager" decoding="async" fetchpriority="high" />
   </span>
   {showWordmark && (
     <span style="display:flex; flex-direction:column;">
       <span class="wordmark-1">RealEstate<span style="color:#3B82F6;">Intent</span></span>
-      <span class="wordmark-2">Audience intelligence</span>
+      <span class="wordmark-2">Audience intelligence</span><span class="sr-only"> home</span>
     </span>
   )}
 </a>
